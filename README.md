@@ -16,6 +16,14 @@ So I built a place where I can start with the mood. If I’m writing a scene by 
 
 I made Pero for anyone trying to get a novel, a short story or a screenplay out of their head. A single line of dialogue is a perfectly good reason to open the studio.
 
+Some days, knowing I’m a few sentences away from earning a medal for my first page makes it easier to sit down and write. On other days, even a tiny goal feels like pressure. That’s why achievements for writing pages and finishing chapters are off by default. If they help you get going, turn them on under **View → Achievements**. If they start to weigh on you, turn them off there anytime. You’ll keep your medals. Nothing should get in the way of telling your story.
+
+I’ll keep updating Pero. I still put off writing even when I’m excited about a story, and I hope this little studio helps many of you who struggle with that too.
+
+*Just imagine you’re playing a game. What happens next?*
+
+> Achievements are available in the latest source build. The v1.0.0 downloads above don’t include them yet.
+
 ## Start writing
 
 Extract the ZIP file, then open the app. No account or internet connection is needed.
