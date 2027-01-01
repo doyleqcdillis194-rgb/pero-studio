@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+ <linearGradient id="sphere" x2=".28" y2="1"><stop stop-color="#f8e6ff"/><stop offset=".27" stop-color="#b797fa"/><stop offset=".64" stop-color="#663bbc"/><stop offset="1" stop-color="#2a1869"/></linearGradient>
+ <radialGradient id="shine" cx=".49" cy=".99" r=".58"><stop stop-color="#dda0ff"/><stop offset="1" stop-color="#ab6cff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wing" x2=".72" y2=".7"><stop stop-color="#f5bcff"/><stop offset=".45" stop-color="#fff"/><stop offset=".78" stop-color="#eae3ff"/><stop offset="1" stop-color="#c5afff"/></linearGradient>
+ </defs>
+ <circle cx="29" cy="35" r="27.3" fill="url(#sphere)" stroke="#d3bcff" stroke-width="1.3"/>
+ <circle cx="29" cy="35" r="26.4" fill="url(#shine)"/>
+ <path fill="#fff" opacity=".23" d="M5 32A24 24 0 0 1 43 15Q35 36 5 32"/>
+ <path fill="#321366" opacity=".6" d="M13 57Q16 49 22 43Q16 15 63 5Q59 35 25 46Z"/>
+ <path fill="url(#wing)" d="M12 55Q15 48 20 41Q19 30 29 20L30 26L33 17Q44 8 63 1Q60 11 53 20L43 25L50 24Q45 32 36 35L29 37L37 37Q33 41 23 43Q18 49 15 56Z"/>
+ <path fill="#7750ba" d="M17 49Q32 26 55 10Q32 29 20 49Z"/>
+</svg>
