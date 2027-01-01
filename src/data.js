@@ -70,8 +70,10 @@ export async function importBook(file,theme){
  if(/\.pero$/i.test(file.name)){
  const b=JSON.parse(await file.text())
  if(!Array.isArray(b.chapters)||!b.chapters.length)throw Error('The file has no chapters')
- const convert=c=>chapter(String(c.title||'Untitled'),clean(String(c.html||'')),['chapter','prologue','epilogue','other'].includes(c.type)?c.type:'chapter',Boolean(c.pin))
+ const convert=c=>({...chapter(String(c.title||'Untitled'),clean(String(c.html||'')),['chapter','prologue','epilogue','other'].includes(c.type)?c.type:'chapter',Boolean(c.pin)),finished:c.finished===true})
  const book=newBook(String(b.title||title),b.chapters.map(convert),Object.hasOwn(themes,b.theme)?b.theme:theme)
+ if(Number.isSafeInteger(b.bestWords)&&b.bestWords>=0)book.bestWords=b.bestWords
+ if(Number.isSafeInteger(b.bestChapters)&&b.bestChapters>=0)book.bestChapters=b.bestChapters
  book.active=book.chapters[Math.max(0,b.chapters.findIndex(c=>c.id===b.active))].id
  if(picture.test(b.personal))book.personal=b.personal
  if(book.theme==='personal'&&!book.personal)book.theme='maze'

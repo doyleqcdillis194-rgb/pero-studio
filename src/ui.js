@@ -3,13 +3,13 @@ X,Plus,Minus,Palette,FileText,Ellipsis,Bookmark,Italic,Bold,Underline,Strikethro
 AlignCenter,AlignJustify,ArrowUpDown,List,ListOrdered,IndentDecrease,IndentIncrease,Link2,Image,RemoveFormatting,
 Maximize,Minimize,Scan,Images,Save,FolderOpen,BookPlus,Trash2,Pencil,Copy,ArrowUp,ArrowDown,ImagePlus,Eye,
 BookMarked,ArrowLeft,ArrowRight,FilePlus2,TextQuote,Clipboard,Scissors,CaseSensitive,ChevronUp,Replace,ReplaceAll,House,
-SunDim,SpellCheck,Type,BookOpenText,FileDown,CloudOff,Loader,Settings2,Ruler,GalleryHorizontalEnd,Play,Pause,VolumeX,Volume1,Volume2,Music2,CircleHelp,RefreshCw,Blend} from 'lucide'
+SunDim,SpellCheck,Type,BookOpenText,FileDown,CloudOff,Loader,Settings2,Ruler,GalleryHorizontalEnd,Play,Pause,VolumeX,Volume1,Volume2,Music2,CircleHelp,RefreshCw,Blend,Trophy,Medal,Feather} from 'lucide'
 const icons={Undo2,Redo2,Printer,Search,CheckCheck,Check,ChevronDown,ChevronLeft,ChevronRight,Download,PanelLeft,BookOpen,
 X,Plus,Minus,Palette,FileText,Ellipsis,Bookmark,Italic,Bold,Underline,Strikethrough,Highlighter,AlignLeft,AlignRight,
 AlignCenter,AlignJustify,ArrowUpDown,List,ListOrdered,IndentDecrease,IndentIncrease,Link2,Image,RemoveFormatting,
 Maximize,Minimize,Scan,Images,Save,FolderOpen,BookPlus,Trash2,Pencil,Copy,ArrowUp,ArrowDown,ImagePlus,Eye,
 BookMarked,ArrowLeft,ArrowRight,FilePlus2,TextQuote,Clipboard,Scissors,CaseSensitive,ChevronUp,Replace,ReplaceAll,House,
-SunDim,SpellCheck,Type,BookOpenText,FileDown,CloudOff,Loader,Settings2,Ruler,GalleryHorizontalEnd,Play,Pause,VolumeX,Volume1,Volume2,Music2,CircleHelp,RefreshCw,Blend}
+SunDim,SpellCheck,Type,BookOpenText,FileDown,CloudOff,Loader,Settings2,Ruler,GalleryHorizontalEnd,Play,Pause,VolumeX,Volume1,Volume2,Music2,CircleHelp,RefreshCw,Blend,Trophy,Medal,Feather}
 export const $=s=>document.querySelector(s)
 export const $$=s=>Array.from(document.querySelectorAll(s))
 export const esc=t=>String(t??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'})[c])
@@ -91,7 +91,7 @@ export function mount(){
  <div class="topgroup"><button class="brand" data-act="library" title="My books">${window.quill}Pero <small>Studio</small></button>
  <nav>${['File','Edit','Insert','Format','View'].map((m,i)=>btn('menu'+i,null,m,m)).join('')}</nav></div>
  <div class="booktitle"><button data-act="books"><span id="bookname"></span>${chevron}</button><button data-act="save" id="saved" title="Saved">${icon('CheckCheck',19)}</button></div>
- <div class="topgroup right">${btn('guide','CircleHelp','Quick tour and writing prompts · F1','<span>Guide</span>','help',18)}${btn('search','Search','Find and replace · Ctrl+F','', '',20)}${sep}
+ <div class="topgroup right">${btn("awards","Trophy","Achievements","","awardButton",18)}${btn('guide','CircleHelp','Quick tour and writing prompts · F1','<span>Guide</span>','help',18)}${btn('search','Search','Find and replace · Ctrl+F','', '',20)}${sep}
  ${btn('themes',null,'Appearance','<i class="wheel"></i><span>Themes</span>','showthemes')}
  ${btn('export','Download','Export book','<span>Export</span>'+chevron,'export',17)}</div>
  </header>

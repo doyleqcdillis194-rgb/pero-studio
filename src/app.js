@@ -11,7 +11,7 @@ mount()
 const modal=$('#modal'),pop=$('#popup'),app=$('#app'),scroll=$('#scroll'),root=document.documentElement
 const web=window.chrome?.webview
 const compact=matchMedia('(max-width:1020px)')
-let book,ed,ui={zoom:100,spell:false,ruler:true,toc:true,themes:true},openPanels={},dirty=0,timer,pending,toastTimer,dialogAction,menuAnchor,saveFailed=false,storageReady=false
+let book,ed,ui={rewards:false,zoom:100,spell:false,ruler:true,toc:true,themes:true},openPanels={},dirty=0,timer,pending,toastTimer,dialogAction,menuAnchor,saveFailed=false,storageReady=false
 let revision=0,searchIndex=0,results=[],sensitive=false,currentDrag=null,focusMode=false
 const soundtrack=music(ui,preferences,notify)
 const tour=guide(ui,preferences,()=>dispatch('new'),syncBlur)
@@ -82,7 +82,7 @@ function renderChapters(){
  $('#chapters').innerHTML=book.chapters.map(c=>{
  const num=c.type==='chapter'?++n+'. ':''
  const active=book.active===c.id
- return `<div class="row${active?' current':''}" draggable="true" data-id="${c.id}"><button data-act="go:${c.id}" title="${esc(num+makeTitle(c))}" ${active?'aria-current="page"':''}>${icon(c.pin?'Bookmark':'FileText',16).replace('<svg',c.pin?'<svg class="flag"':'<svg')}<span class="capname">${esc(num+makeTitle(c))}</span></button>${btn('chapter:'+c.id,'Ellipsis','Chapter options')}</div>`
+ return `<div class="row${active?' current':''}" draggable="true" data-id="${c.id}"><button data-act="go:${c.id}" title="${esc(num+makeTitle(c))}" ${active?'aria-current="page"':''}>${icon(c.pin?'Bookmark':'FileText',16).replace('<svg',c.pin?'<svg class="flag"':'<svg')}<span class="capname">${esc(num+makeTitle(c))}${ui.rewards&&c.finished&&c.type==='chapter'?' ✓':''}</span></button>${btn('chapter:'+c.id,'Ellipsis','Chapter options')}</div>`
  }).join('')
 }
 function sectionLabel(){
@@ -93,8 +93,35 @@ function sectionLabel(){
  $('#ribbon').title=c.pin?'Remove bookmark':'Bookmark chapter'
  $('#ribbon').setAttribute('aria-label',$('#ribbon').title)
 }
-function counters(editor=ed){
+const pages=[1,5,10,20,50,100,200,300,500]
+const chaptersDone=[1,3,5,10,20,50]
+let otherWords=0
+function progress(words,announce=false){
+ const total=otherWords+words
+ const finished=numbered().filter(c=>c.finished).length
+ const previous=book.bestWords||0,prior=book.bestChapters||0
+ book.bestWords=Math.max(previous,total)
+ book.bestChapters=Math.max(prior,finished)
+ const n=pages.filter(x=>previous<x*250&&total>=x*250).at(-1)
+ const m=chaptersDone.filter(x=>prior<x&&finished>=x).at(-1)
+ if(announce&&(n||m)&&!focusMode)notify('🏆  '+(m?(m===1?'First chapter complete!':m+' chapters complete!'):(n===1?'Your first page!':n+' pages written!')),3200)
+ return {total,finished}
+}
+function achievements(){
+ const words=count(ed.getText())[0]
+ const {total,finished}=progress(words)
+ const next=pages.find(n=>n*250>total)
+ const shelf=(goals,best,unit,img)=>goals.map(n=>{
+  const earned=n<=best
+  return '<span class="'+(earned?'earned':'locked')+'" aria-label="'+n+' '+unit+(n===1?'':'s')+(earned?' earned':' locked')+'">'+icon(earned?'Medal':img,21)+n+(earned?' ✓':'')+'</span>'
+ }).join('')
+ const c=current()
+ const done=c.type==='chapter'?btn('finish:'+c.id,c.finished?'Undo2':'Check',c.finished?'Reopen chapter':'Finish chapter',c.finished?'Reopen chapter':'Finish chapter','primary'):''
+ dialog('Achievements','<div class="awards"><strong>'+total.toLocaleString('en')+' words</strong><p>'+(next?(250*next-total).toLocaleString('en')+' words to reach '+next+' '+(next===1?'page':'pages'):'All page milestones reached')+'</p><progress max="'+(next?next*250:total)+'" value="'+total+'"></progress><h3>Pages · 250 words each</h3><div>'+shelf(pages,book.bestWords/250,'page','Feather')+'</div><h3>Chapters · '+finished+' finished</h3><div>'+shelf(chaptersDone,book.bestChapters,'chapter','BookOpen')+'</div><p>Milestones belong to this book. Editing down a draft keeps your medals.</p></div><div class="actions"><span class="clip">'+esc(makeTitle(c))+'</span>'+done+'</div>')
+}
+function counters(editor=ed,announce=false){
  const [words,chars]=count(editor.getText())
+ if(ui.rewards)progress(words,announce)
  $('#words').textContent=quantity(words,['word','words','words'])
  $('#chars').textContent=quantity(chars,['character','characters','characters'])
  $('#chars').title=$('#words').title='Book statistics'
@@ -104,9 +131,10 @@ function renderPage(){
  $('#page').replaceChildren()
  hideSearch();renderChapters();sectionLabel()
  const c=current()
+ otherWords=book.chapters.reduce((sum,item)=>sum+(item===c?0:count(plain(item.html))[0]),0)
  $('#chaptername').textContent=c.title
  ed=create(c.html,{spell:ui.spell,selection:refresh,update:editor=>{
- change();refresh(editor);counters(editor)
+ change();refresh(editor);counters(editor,true)
  if(!$('#finding').hidden)search(false)
  },addImage:insertPhoto})
  if(c.cursor>1&&c.cursor<ed.state.doc.content.size&&ed.state.doc.resolve(c.cursor).parent.inlineContent)ed.commands.setTextSelection(c.cursor)
@@ -292,7 +320,7 @@ const editSection=(c=null)=>{
  nameDialog(c?'Edit chapter':'New chapter','Chapter title',c?.title||'',name=>{
  const kind=$('#kind').value
  if(c){
- c.title=name;c.type=kind
+ c.title=name;c.type=kind;if(kind!=='chapter')c.finished=false
  if(c===current())$('#chaptername').textContent=name
  renderChapters();sectionLabel();change()
  }else{
@@ -317,7 +345,7 @@ function removeChapter(c){
  book.bin.unshift({...c,pos})
  book.chapters.splice(pos,1)
  if(c.id===book.active){book.active=book.chapters[Math.min(pos,book.chapters.length-1)].id;renderPage()}
- else{renderChapters();sectionLabel()}
+ else{otherWords-=count(plain(c.html))[0];renderChapters();sectionLabel()}
  change()
  },'Delete',true)
 }
@@ -389,7 +417,7 @@ const menus={
  menu1:[['undo','Undo','Undo2','Ctrl+Z'],['redo','Redo','Redo2','Ctrl+Y'],null,['all','Select chapter',null,'Ctrl+A'],['search','Find and replace','Search','Ctrl+F'],['stats','Statistics','BookOpenText']],
  menu2:[['newchapter','New chapter','FilePlus2'],['image','Image','Image'],['link','Link','Link2','Ctrl+K'],['hr','Divider','Minus'],['bookmark','Bookmark','Bookmark']],
  menu3:[['bold','Bold','Bold','Ctrl+B'],['italic','Italic','Italic','Ctrl+I'],['underline','Underline','Underline','Ctrl+U'],['strike','Strikethrough','Strikethrough'],null,['quote','Quote','TextQuote'],['indent','Increase indent','IndentIncrease'],['outdent','Decrease indent','IndentDecrease'],['clear','Clear formatting','RemoveFormatting','Ctrl+Space']],
- menu4:[['guide','Quick tour','CircleHelp','F1'],['toc','Contents','PanelLeft'],['themes','Appearance','Palette'],['gallery','All wallpapers','Images'],['ruler','Ruler','Ruler'],['spell','Spell check','SpellCheck'],null,['focus','Focus mode','Scan','F9'],['fullscreen','Full screen','Maximize','F11']],
+ menu4:[['rewards','Achievements','Trophy'],['guide','Quick tour','CircleHelp','F1'],['toc','Contents','PanelLeft'],['themes','Appearance','Palette'],['gallery','All wallpapers','Images'],['ruler','Ruler','Ruler'],['spell','Spell check','SpellCheck'],null,['focus','Focus mode','Scan','F9'],['fullscreen','Full screen','Maximize','F11']],
  books:[['rename','Rename','Pencil'],['library','My books','BookOpen'],['new','New book','BookPlus'],null,['stats','Statistics','BookOpenText'],['pero','Save a copy','Download']],
  export:[['docx','Word document', 'FileText','.docx'],['print','Print or PDF','Printer','.pdf'],['txt','Plain text','Type','.txt'],null,['pero','Pero book','BookMarked','.pero']]
 }
@@ -414,6 +442,7 @@ function dropdown(key,node,val){
  if(key==='chapter'){
  const cid=val,idx=book.chapters.findIndex(c=>c.id===cid)
  const opts=[['edit','Edit chapter','Pencil'],['pin',book.chapters[idx].pin?'Remove bookmark':'Bookmark chapter','Bookmark']]
+ if(ui.rewards&&book.chapters[idx].type==='chapter')opts.push(['finish',book.chapters[idx].finished?'Reopen chapter':'Finish chapter','Check'])
  if(idx>0)opts.push(['up','Move up','ArrowUp'])
  if(idx<book.chapters.length-1)opts.push(['down','Move down','ArrowDown'])
  if(book.chapters.length>1)opts.push(['remove','Delete chapter','Trash2'])
@@ -452,6 +481,20 @@ async function run(action,node=null){
  if(richKeys.includes(k)||['font','block','size','lines','color','highlight'].includes(k)){apply(ed,k,v);refresh(ed);return}
  const c=book.chapters.find(c=>c.id===v)||current()
  switch(k){
+ case 'rewards':
+ ui.rewards=!ui.rewards
+ $('.awardButton').hidden=!ui.rewards
+ renderChapters();preferences()
+ if(ui.rewards){counters();change()}
+ else if($('#toast').textContent.startsWith('🏆'))$('#toast').hidden=true
+ break
+ case 'awards':if(ui.rewards)achievements();break
+ case 'finish':
+ if(!ui.rewards||c.type!=='chapter')break
+ if(!c.finished&&!count(c===current()?ed.getText():plain(c.html))[0]){notify('Write a few words before finishing a chapter.');break}
+ c.finished=!c.finished
+ progress(count(ed.getText())[0],true)
+ renderChapters();change();break
  case 'guide':tour();break
  case 'save':change();await flush();notify('Saved on this device');break
  case 'reveal':change();await flush();web.postMessage({type:'reveal',id:book.id});break
@@ -609,6 +652,7 @@ async function start(){
  storageReady=true
  Object.assign(ui,await prefs())
  }catch(e){warn(e)}
+ $('.awardButton').hidden=!ui.rewards
  syncBlur();adapt();$('#ruler').hidden=!ui.ruler;zoom(ui.zoom)
  const b=ui.last&&storageReady?await getBook(ui.last):null
  await loadBook(b||sampleBook(),!b&&storageReady)

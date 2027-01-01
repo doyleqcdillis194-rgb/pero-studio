@@ -364,3 +364,13 @@ footer em{height:15px}
 .guideBottom button:first-child{margin-right:auto}
 .guideBottom .primary{height:39px;background:#d3bfff;color:#211832;text-shadow:none;padding-inline:21px;border:0}
 @media(max-width:700px){#guide[open]{grid-template-columns:1fr}.guideArt{height:clamp(90px,18vh,150px)}.guideContent{padding:14px 22px 22px;min-height:0}#guide h1{font-size:34px;margin:12px 0}.guideContent p{font-size:15px}.mark{bottom:22px;left:24px}.guideBottom{gap:4px}.guideBottom .primary{padding:0 10px}.guideBorder{inset:8px}}
+.awardButton svg{color:#ffdc84}
+.awards strong{font:28px Georgia;color:#ffe29e}
+.awards progress{display:block;width:100%;height:8px;accent-color:#ffdc84}
+.awards h3{margin:19px 0 10px;font-size:14px}
+.awards>div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:16px}
+.awards span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:8px;background:#ffffff09;color:#c5bfd9;font-size:13px;border:1px solid #ffffff15}
+.awards .earned{background:linear-gradient(#ffce672b,#e989320d);border-color:#ffdc8480;color:#ffdc84}
+.awards p{font-size:13px;margin:6px 0}
+.awards+.actions{border-top:1px solid var(--line);padding-top:14px;justify-content:space-between}
+@media(max-width:550px){.topgroup.right .help{display:none}}
