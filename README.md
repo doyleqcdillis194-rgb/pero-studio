@@ -1,12 +1,24 @@
 # Pero Studio
 
-An offline writing app for novels. Keep your chapters in one place, choose a landscape and soundtrack, and write without an account or a connection.
+An offline writing studio for novels, short stories and screenplay drafts.
+
+**[Download for Windows](https://github.com/doyleqcdillis194-rgb/pero-studio/releases/download/v1.0.0/PeroStudio-1.0.0-windows-x64.zip)**　·　**[Download for the browser](https://github.com/doyleqcdillis194-rgb/pero-studio/releases/download/v1.0.0/PeroStudio-1.0.0-browser.zip)**　·　[Release notes](https://github.com/doyleqcdillis194-rgb/pero-studio/releases/latest)
 
 ![The sample novel in Pero Studio with the chapter list, formatting toolbar and wallpaper controls](docs/editor.webp)
 
+## Why I made Pero
+
+I wanted to write a book. I also wanted opening my draft to feel a little like loading a saved game.
+
+Sometimes I can picture a whole scene before I sit down. Then I open a document, see a blinking cursor on a bright white page, and suddenly all I can think about is how good the first sentence needs to be.
+
+So I built a place where I can start with the mood. If I’m writing a scene by the sea, I can put a lighthouse on the horizon, turn the music down low and watch the first few words appear in soft yellow pixel lettering. Even if all I have is *Why are there blue shoes on the steps?*, I’m already inside the story.
+
+I made Pero for anyone trying to get a novel, a short story or a screenplay out of their head. A single line of dialogue is a perfectly good reason to open the studio.
+
 ## Start writing
 
-Download a build from **Releases** on this repository. Extract the archive before opening the app.
+Extract the ZIP file, then open the app. No account or internet connection is needed.
 
 - **Windows x64** — Run `PeroStudio.exe`. The app uses Microsoft Edge WebView2. The executable is unsigned.
 - **Browser** — Open `PeroStudio.html` in a recent Chrome or Edge. It contains the editor, artwork, fonts and soundtracks in one file.
